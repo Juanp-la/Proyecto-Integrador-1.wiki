@@ -1,7 +1,9 @@
 # Deliverable 1: Project Definition and Software Requirements Specification
 
 **Project name:** CampusReserve
+
 **Course:** Proyecto Integrador 1 — Universidad EAFIT, Ingeniería de Sistemas
+
 **Team members:** Samuel Ramírez, Samuel Rendón, Juan Pablo Lopera, Juan Diego Albanez, Daniel Muñetón, Tomás Vera
 
 ---
