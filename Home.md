@@ -166,7 +166,7 @@ Each requirement below is written using **SHALL** to indicate a mandatory system
 
 ## 4. Video
 
-**Video link:** _[Add the link here once the video is uploaded]_
+**Video link:** https://youtu.be/W_qvZUnJUuk
 
 ---
 
