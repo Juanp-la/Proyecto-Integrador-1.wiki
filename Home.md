@@ -197,7 +197,7 @@ Each requirement below is written using **SHALL** to indicate a mandatory system
  
 > Record one entry per student, per week. Duplicate the table below for each weekly meeting.
  
-**Week of: _[Sprint 1 kickoff — add date]_**
+**Week of: _[Sprint 1 kickoff — 2/09/2026]_**
  
 | Student | What did you do last week? | What are you going to do this week? | Any obstacles? |
 |---|---|---|---|
