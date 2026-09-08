@@ -176,7 +176,7 @@ Each requirement below is written using **SHALL** to indicate a mandatory system
  
 ### 5.1. GitHub Project
  
-**GitHub Project link:** https://github.com/Juanp-la/Proyecto-Integrador-1
+**GitHub Project link:** https://github.com/Juanp-la/Proyecto-Integrador-1/projects
  
 **Top 10 requirements recorded in the GitHub Project:**
  
