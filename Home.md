@@ -169,6 +169,7 @@ Each requirement below is written using **SHALL** to indicate a mandatory system
 ## 4. Video
  
 **Video link:** https://youtu.be/W_qvZUnJUuk
+**Video link 2:** https://youtu.be/03xmChcUEsc
  
 ---
  
@@ -223,5 +224,5 @@ Each requirement below is written using **SHALL** to indicate a mandatory system
 > Add links to the class assignments developed throughout the course as they are completed.
  
 - https://youtu.be/W_qvZUnJUuk
-- _[Assignment 2 — link]_
+- https://youtu.be/03xmChcUEsc
  
