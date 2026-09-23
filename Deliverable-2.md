@@ -54,9 +54,9 @@ https://youtu.be/03xmChcUEsc
  
 ## 5. Project Management
  
-### 5.1. Weekly meetings
+### 5.1. Weekly meetings (columns are questions asked by the project management team)
  
-**Week of: _[date — Deliverable 2, week 1]_**
+**Week of: _[9/09/2026 — Deliverable 2, week 1]_**
  
 | Student | What did you do last week? | What are you going to do this week? | Any obstacles? |
 |---|---|---|---|
@@ -67,7 +67,7 @@ https://youtu.be/03xmChcUEsc
 | Daniel Muñetón | Reviewed the Sprint 2 user stories (HU4, HU6, HU7, HU8) and how the waiting list should behave. | Start implementing the reservation cancellation and waiting-list endpoints. | Needed guidance on how to schedule the automatic expiration of a waiting-list offer. |
 | Tomás Vera | Discussed the mockup screens needed for Sprint 2 and the evidence the video should show. | Build the mockups for the cancellation and waiting-list screens. | None. |
  
-**Week of: _[date — Deliverable 2, week 2]_**
+**Week of: _[16/09/2026 — Deliverable 2, week 2]_**
  
 | Student | What did you do last week? | What are you going to do this week? | Any obstacles? |
 |---|---|---|---|
@@ -100,5 +100,5 @@ https://youtu.be/03xmChcUEsc
 ### 5.4. Class assignments
  
 - _[Assignment 1 — link]_ https://github.com/Juanp-la/Proyecto-Integrador-1/wiki / https://youtu.be/W_qvZUnJUuk
-- _[Assignment 2 — link]_ 
+- _[Assignment 2 — link]_ https://github.com/Juanp-la/Proyecto-Integrador-1/wiki/Deliverable-2 / https://youtu.be/03xmChcUEsc
  
