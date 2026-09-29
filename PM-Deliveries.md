@@ -1,3 +1,10 @@
+# Actas de reuniones semanales
+
+En esta carpeta se encuentran las actas correspondientes a las reuniones semanales de seguimiento de **CampusReserve**, donde se registran los avances, decisiones, compromisos y temas pendientes del proyecto.
+
+📂 **[Ver carpeta de actas de reuniones semanales](https://eafit-my.sharepoint.com/:f:/g/personal/sacardenal_eafit_edu_co/IgCnO-s8BYgkQ7nCyqNatpekARJdcsGalfnQ0rYyq5nHLjE?e=ZotRf2)**
+
+---
 # Entregables - CampusReserve
 
 En esta sección se presentan los principales entregables de gestión realizados para el proyecto **CampusReserve**. Estos documentos permiten establecer formalmente el proyecto, definir su alcance y orientar su ejecución.
