@@ -25,5 +25,5 @@ Registro de las reuniones de seguimiento realizadas por el equipo PM y, cuando c
 Las actas permiten conservar los principales temas tratados, acuerdos, compromisos y responsables de cada reunión.
 
 | **Tipo** | **Acta** |
-|---|---|---|
-| Weekly | [Ver acta](https://eafit-my.sharepoint.com/:f:/g/personal/sacardenal_eafit_edu_co/IgCnO-s8BYgkQ7nCyqNatpekARJdcsGalfnQ0rYyq5nHLjE?e=ZotRf2) |
+|---|---|
+| Weekly | [Ver acta](https://eafit-my.sharepoint.com/:f:/g/personal/sacardenal_edu_co/IgCnO-s8BYgkQ7nCyqNatpekARJdcsGalfnQ0rYyq5nHLjE?e=ZotRf2) |
