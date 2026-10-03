@@ -22,8 +22,10 @@ Documentos y entregas realizadas por el equipo PM como parte de la gestión del 
 ## 🤝 Reuniones y Weekly
 
 Registro de las reuniones de seguimiento realizadas por el equipo PM y, cuando corresponda, con el equipo Solucionador.
+
 Las actas permiten conservar los principales temas tratados, acuerdos, compromisos y responsables de cada reunión.
 
-| **Tipo** | **Acta** |
-|---|---|
-| Weekly | [Ver acta](https://eafit-my.sharepoint.com/:f:/g/personal/sacardenal_edu_co/IgCnO-s8BYgkQ7nCyqNatpekARJdcsGalfnQ0rYyq5nHLjE?e=ZotRf2) |
+| **Fecha** | **Tipo** | **Acta** |
+|---|---|---|
+| **23 de septiembre de 2026** | Weekly | [Ver acta](https://eafit-my.sharepoint.com/:w:/g/personal/sacardenal_eafit_edu_co/IQApv-MTMGDVSJ70U6fLpgAHAano4v4jp1uiwF4oOu3wjqw?e=kg5blJ) |
+| **30 de septiembre de 2026** | Weekly | [Ver acta](https://eafit-my.sharepoint.com/:w:/g/personal/sacardenal_eafit_edu_co/IQBvTRc64R6GQKRmDNVoa2IlAe7K9C9KFbz7gY9rDHcJ9QY?e=Bgiffi) |
