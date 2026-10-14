@@ -10,7 +10,7 @@
 
 ### 1.1. Deployment Diagram
 
-_[Insert Deployment Diagram image here]_
+https://drive.google.com/file/d/1pY3JLACGnJeucP8GODn_aZ-iX8y0TBtG/view?usp=sharing
 
 The Deployment Diagram shows how CampusReserve is distributed across nodes: the student's browser (Chrome / Firefox / Edge / Safari); a web server running **Nginx 1.25** that serves the **React 18 + Vite** static build and reverse-proxies `/api/*`; an application server running **Gunicorn 22** with **Django 5.0 + Django REST Framework 3.15** (JWT authentication with Simple JWT 5.3); a database server with **PostgreSQL 15**; a message broker with **Redis 7**; and a task worker server with **Celery 5.4** that handles the waiting-list expiration (HU8).
 
@@ -21,7 +21,7 @@ The Deployment Diagram shows how CampusReserve is distributed across nodes: the 
 
 ### 1.2. Component Diagram
 
-_[Insert Component Diagram image here]_
+https://drive.google.com/file/d/10UQp3uI0P8KJeXAxAxnB6p0bo8I-NNyP/view?usp=sharing
 
 **General architectural overview:** CampusReserve is a three-tier web application. A React single-page application (presentation layer) consumes a REST API exposed by Django REST Framework (application layer), which persists data in PostgreSQL through the Django ORM (data layer). Business rules live in a **service layer** (`services.py` in each app), and the views are kept thin. Asynchronous work is delegated to Celery through Redis.
 
@@ -44,7 +44,7 @@ _[Insert Component Diagram image here]_
 
 ### 1.3. Data Model
 
-_[Insert Data Model (RDS) image here]_
+https://drive.google.com/file/d/1fm8dhhimFxnctNcLBoVDFtQR__uJWxAk/view?usp=sharing
 
 The relational model keeps the four entities defined in Deliverable 2: `USER`, `COURT`, `RESERVATION` and `WAITING_LIST_ENTRY`. A shared physical court is stored as **one** `COURT` row (`sport = basketball_volleyball`), so the overlap check on `RESERVATION` also enforces the shared-court rule (HU5). `WAITING_LIST_ENTRY.status` takes the values `waiting`, `notified`, `confirmed` and `expired`.
 
@@ -83,11 +83,9 @@ The status colors are used consistently across the product: green for **Availabl
 
 **Screenshots of the main interfaces**
 
-_[Insert screenshot — Login / Register]_
-_[Insert screenshot — Home: courts list with status labels]_
-_[Insert screenshot — Booking a court]_
-_[Insert screenshot — My reservations]_
-_[Insert screenshot — Waiting-list notification with countdown]_
+https://future-glyph-74303426.figma.site/
+
+In the link are found the main interfaces in which you can interact with.
 
 ---
 
@@ -288,6 +286,8 @@ Evaluate how effectively, efficiently and satisfactorily a university student ca
 
 ### 5.1. Backlog
 
+Backlog link: https://github.com/users/Juanp-la/projects/2
+
 **Sprint 3 — MVP Integration, Branding & Usability.** Goal: deliver a working, end-to-end MVP (frontend connected to the backend), with the corporate image applied and validated through a usability test.
 
 | ID | User story | Acceptance criteria (summary) | Priority | Sprint | Status | Responsible |
@@ -321,7 +321,7 @@ Evaluate how effectively, efficiently and satisfactorily a university student ca
 
 Three follow-up meetings were held with the project-management team during this sprint. In all of them the topics were: feedback on the previous sprints, progress on the code, and questions and answers about Deliverable 3.
 
-**Meeting 1 — _[date]_** — Feedback on Sprints 1 and 2, and kick-off of Deliverable 3.
+**Meeting 1 — 09/16/2026** — Feedback on Sprints 1 and 2, and kick-off of Deliverable 3.
 
 | Student | What did you do last week? | What are you going to do this week? | Any obstacles? |
 |---|---|---|---|
@@ -332,7 +332,7 @@ Three follow-up meetings were held with the project-management team during this 
 | Daniel Muñetón | Finished the waiting-list logic. | Implement registration and login and connect the waiting-list screens. | None. |
 | Tomás Vera | Reviewed the mockups against the feedback. | Apply the corporate image and prepare the usability test material. | None. |
 
-**Meeting 2 — _[date]_** — Code progress.
+**Meeting 2 — 09/23/2026** — Code progress.
 
 | Student | What did you do last week? | What are you going to do this week? | Any obstacles? |
 |---|---|---|---|
@@ -343,7 +343,7 @@ Three follow-up meetings were held with the project-management team during this 
 | Daniel Muñetón | Implemented registration/login with JWT and connected it to the frontend. | Test the waiting-list flow end to end. | None. |
 | Tomás Vera | Applied the palette and logo on the main screens. | Run the usability test sessions. | None. |
 
-**Meeting 3 — _[date]_** — Questions and answers about Deliverable 3.
+**Meeting 3 — 09/30/2026** — Questions and answers about Deliverable 3.
 
 | Student | What did you do last week? | What are you going to do this week? | Any obstacles? |
 |---|---|---|---|
@@ -354,7 +354,6 @@ Three follow-up meetings were held with the project-management team during this 
 | Daniel Muñetón | Verified the full waiting-list flow with two accounts. | Prepare the demo of the waiting list. | None. |
 | Tomás Vera | Ran the usability test with the end users. | Analyze the results and write the conclusions. | None. |
 
-> _Edit the dates and any detail that does not match what each member actually said in the meetings._
 
 ### 5.3. Retrospective
 
