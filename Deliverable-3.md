@@ -187,29 +187,61 @@ Evaluate how effectively and efficiently a user can complete the primary tasks o
 - Do not rush: this is not a test that evaluates your performance.
 ### 4.12 Test Execution Results (Minimum Two Users)
  
+The test was applied to two end users. Both are Systems Engineering students in their fifth semester, with intermediate technical knowledge and previous experience.
+ 
+#### User 1
+- **Profile description:** Yesid Montoya, 19 years old, Systems Engineering student (5th semester), intermediate technical knowledge and experience.
+- **Tasks performed:**
 
+|Task|Completed (Y/N)|
+|---|---|
+| T1. Register and log in | Yes |
+| T2. Find a court and read its status | Yes |
+| T3. Reserve the court | Yes |
+| T4. Join the waiting list | Yes |
+ 
+- **Metrics collected:** completion rate = 100% (4/4 tasks) · total time = 3.02 minutes · errors = none observed.
+- **Usability scores:** Likert average = 4.2/5
+- **Observations and issues encountered:** No issues were observed; the user found everything very clear.
+- **Improvement suggested by the user:** the ability to cancel (leave) a waiting list. This is already defined as a user story in the project backlog.
+#### User 2
+- **Profile description:** John Pulgarín, 19 years old, Systems Engineering student (5th semester), intermediate technical knowledge and experience.
+- **Tasks performed:**
+
+| Task | Completed (Y/N) |
+|---|---|
+| T1. Register and log in | Yes |
+| T2. Find a court and read its status | Yes |
+| T3. Reserve the court | Yes |
+| T4. Join the waiting list | Yes |
+ 
+- **Metrics collected:** completion rate = 100% (4/4 tasks) · total time = 4.03 minutes · errors = none observed.
+- **Usability scores:** Likert average = 5/5
+- **Observations and issues encountered:** No issues were observed; the user found the system clear and intuitive.
+- **Improvement suggested by the user:** none.
 ### 4.13 Results Analysis
  
-| Task | User 1 | User 2 |
+| Metric | User 1 | User 2 |
 |---|---|---|
-| T1 | | |
-| T2 | | |
-| T3 | | |
-| T4 | | |
-| Likert average | | |
+| Completion rate | 100% (4/4) | 100% (4/4) |
+| Total time | 3.02 min | 4.03 min |
+| Errors | None observed | None observed |
+| Likert average | 4.2 / 5 | 5 / 5 |
+| Improvements suggested | Leave a waiting list | None |
  
-- **Common usability issues:** _[ ]_
-- **Differences in performance:** _[ ]_
-- **Strengths of the system:** _[ ]_
-- **Critical pain points:** _[ ]_
+- **Common usability issues:** none. Neither user had difficulty completing any task, and both described the flow as clear.
+- **Differences in performance:** both users completed every task. The only difference was the total time: User 2 took about one minute longer than User 1 (4.03 vs 3.02 minutes). Neither user reported any difficulty, so the difference is not linked to a specific problem in the system.
+- **Satisfaction:** both users rated the system above the target of 4 (4.2 and 5), with User 2 giving the maximum score.
+- **Strengths of the system:** the main flow (register, find a court, reserve it, and join a waiting list) was completed by both users with a 100% success rate and without errors; the interface was described as clear and intuitive.
+- **Critical pain points:** none were identified. The only improvement requested was the ability to leave a waiting list, which is a missing feature and not a usability problem of the existing flow.
 ### 4.14 Conclusions and Improvement Opportunities
-- **Does the system meet the usability expectations?** _[Compare with the targets in 4.6: success rate 80–100%, total time of 3–4 minutes, 0–1 errors, Likert average above 4.]_
-- **Key improvements to implement:** _[ ]_
+- **Does the system meet the usability expectations?** Yes. The success-rate target (80–100%) and the error target (0–1) were met by both users, and the total time was around the expected 3–4 minutes (3.02 and 4.03 minutes). The Likert satisfaction target (average above 4) was also met: 4.2 for User 1 and 5 for User 2, an overall average of 4.6.
+- **Key improvements to implement:** allow a student to leave a waiting list (HU11), requested by User 1.
 - **Prioritized recommendations for future iterations:**
-  1. _[High]_
-  2. _[Medium]_
-  3. _[Low]_
----
+  1. **High:** implement HU11, "Leave a waiting list", so a student is not notified about a court they no longer need.
+  2. **Medium:** repeat the test with users who have a basic technical level (the profile defined in 4.5), since both participants had intermediate experience, and include the cancellation of a reservation, which was out of scope in this test.
+  3. **Low:** add a "Log out" button to the interface, which the current MVP does not have.
+ 
 
 ## 5. Project Management
 
