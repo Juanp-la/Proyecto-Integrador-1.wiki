@@ -125,7 +125,6 @@ celery -A campusreserve worker -l info
 
 Environment variables (`backend/.env`): `SECRET_KEY`, `DEBUG`, `DATABASE_URL` (PostgreSQL; SQLite is used if empty), `CORS_ALLOWED_ORIGINS`, `CELERY_BROKER_URL`, `WAITLIST_CONFIRMATION_WINDOW_MINUTES`. Frontend: `VITE_API_BASE_URL` (default `http://localhost:8000/api`).
 
-_[Add a screenshot of the commit history showing commits from each team member.]_
 
 ---
 
