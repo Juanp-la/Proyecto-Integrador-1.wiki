@@ -129,156 +129,86 @@ Environment variables (`backend/.env`): `SECRET_KEY`, `DEBUG`, `DATABASE_URL` (P
 ---
 
 ## 4. Usability & User Experience Acceptance Test
-
+ 
 ### 4.1 System Information
 - **System Name:** CampusReserve
 - **Version:** MVP v1.0 (sports courts: soccer, basketball and volleyball)
-
 ### 4.2 General Objective of the Test
-Evaluate how effectively, efficiently and satisfactorily a university student can use CampusReserve to complete its key tasks: creating an account, finding a sports court, reserving it, cancelling a reservation and joining a waiting list when a court is fully booked.
-
+Evaluate how effectively and efficiently a user can complete the primary tasks of the system: creating an account, finding a court, reserving it, and joining a waiting list.
+ 
 ### 4.3 Scope of Evaluation
 - **Functionalities / modules to evaluate:**
   - Registration and login
-  - Court search and status visualization (HU1, HU3)
-  - Court reservation, including the shared basketball/volleyball court (HU2, HU5)
-  - Cancellation of a reservation (HU4)
-  - Joining the waiting list and confirming an offered spot (HU6, HU7)
-  - General navigation
+  - Viewing and reserving a court
+  - Joining a waiting list
 - **Out of scope:**
-  - Automatic expiration of waiting-list offers (HU8), because it is a background process with no direct user interaction
-  - Administrator functions
-  - Reservation of classrooms, library spaces and equipment (future modules)
-  - Server performance, security and load testing
-
+  - Server performance
+  - Cancellation of a reservation
 ### 4.4 Input and Output Criteria
 - **Input criteria:**
-  - The MVP is running (backend, frontend and seeded courts) and reachable from the test computer.
-  - Two test accounts are **not** pre-created for the user (registration is part of the test); a second prepared account is used by the evaluator to create the "fully booked" situation.
-  - One court and time slot are pre-booked by the evaluator so the user can test the waiting list.
-  - Device: laptop with a modern browser and a stable internet connection.
-  - Printed or digital task list, a stopwatch, the observation checklist and the SUS questionnaire.
-- **Output criteria (expected outcomes):**
-  - Task completion rate ≥ 80% per user.
-  - Every task completed in less than the target time (see 4.6).
-  - No more than 1 critical error per user.
-  - SUS score ≥ 68 (above-average usability).
-  - Average satisfaction ≥ 4 out of 5.
-
+  - The local server is running.
+  - A court is already reserved beforehand, so the waiting list can be tested.
+  - A device to access the system.
+- **Output criteria:**
+  - The test is considered finished even if the user has only managed to reserve a court, since most of the necessary data would already have been collected.
 ### 4.5 User Profile Definition
-- **Type of user to evaluate:** end user — a university student who books sports courts.
-- **Relevant characteristics:**
-  - Age range: 17–25 years.
-  - Technical skills: basic to intermediate (uses web and mobile apps daily); not necessarily from a technical program.
-  - Experience with similar systems: little or none with court reservation systems; familiar with booking apps in general.
-  - Context of use: desktop/laptop browser on campus or at home.
-
+- **Type of user to evaluate:** Student.
+- **Relevant user characteristics:**
+  - Technological experience: basic.
+  - Age: between 17 and 25 years old.
+  - Previous knowledge: basic.
 ### 4.6 Success Metrics
-
-| Metric | Definition | Target |
-|---|---|---|
-| Task completion rate | Completed tasks / total tasks × 100 | ≥ 80% |
-| Time on task | Seconds from the start of the task until it is completed | Register ≤ 90 s · Search ≤ 45 s · Reserve ≤ 90 s · Cancel ≤ 45 s · Join waiting list ≤ 60 s |
-| Error rate | Number of wrong actions or failed attempts per task | ≤ 1 per task |
-| Satisfaction | SUS score (0–100) and Likert average (1–5) | SUS ≥ 68 · Likert ≥ 4 |
-
+- Success rate of 80–100%.
+- Total time of around 3–4 minutes.
+- Number of errors: 0–1.
 ### 4.7 Usability Indicators
-- **Learnability:** can the user complete the first task without help?
-- **Efficiency:** how long and how many steps does each task take?
-- **Error prevention and recovery:** does the system prevent mistakes (e.g., booking an occupied court) and explain what to do next?
-- **Memorability:** can the user repeat a task in the second round without instructions?
-- **User satisfaction:** perception reported in the SUS and Likert questionnaires.
-
+- **Effectiveness and efficiency:** how many steps it takes the user to complete each task.
+- **Learnability:** whether the user can complete the first task without help.
+- **Satisfaction:** Likert scale from 1 to 5, expecting an average higher than 4.
 ### 4.8 Scales and Instruments
-1. **System Usability Scale (SUS):** 10 standard statements, answered from 1 (strongly disagree) to 5 (strongly agree). Scoring: odd items = answer − 1; even items = 5 − answer; sum all ten values and multiply by 2.5.
-2. **Likert scale (1–5)** for specific aspects: ease of finding courts, clarity of court status, clarity of messages, visual design, and overall satisfaction.
-3. **Observation checklist** filled in by the evaluator for each task: completed (yes/no), time, errors, hesitations, comments said aloud.
-4. **Short post-test interview** with 3 open questions: what was easiest, what was most confusing, what would you change.
-
+- Likert scale (1–5).
+- An observation checklist, filled in by the evaluator while the user completes the tasks.
 ### 4.9 Test Procedure Description
-1. **Introduction and briefing (3 min):** the evaluator welcomes the user, explains that the system is being evaluated and not the user, and asks for consent to record notes.
-2. **Explanation of tasks (2 min):** the user receives the task list. The evaluator explains the scenario without describing how to do it.
-3. **Execution of tasks (10–15 min):** the user performs the tasks:
-   - **T1.** Create an account and log in.
-   - **T2.** Find a basketball court available tomorrow evening and say what its status is.
-   - **T3.** Reserve that court for a one-hour slot.
-   - **T4.** Cancel the reservation you just made.
-   - **T5.** Try to reserve a court that is already booked (pre-booked by the evaluator) and join its waiting list.
-4. **Observation and data collection:** the evaluator times each task and records errors, hesitations and comments.
-5. **Post-test (5 min):** the user fills in the SUS and the Likert questionnaire, and answers the short interview.
-
+1. The evaluator briefly explains how the system works and what is going to be evaluated.
+2. The user is asked not to try to rush.
+3. The user performs the tasks while the evaluator takes the time of each one.
+4. When the tasks are finished, they are evaluated.
+5. The user answers a Likert-type questionnaire and answers the final questions.
 ### 4.10 Evaluator Role
-- Guide the session and keep the pace.
-- Read the instructions and the tasks exactly as written.
-- Observe behavior, facial expressions and comments.
-- Record time, errors and incidents in the checklist.
-- Not help, hint or influence the user's decisions. Only step in if the user is blocked for more than 2 minutes, and record it as a failed task.
-
+- Guide the user.
+- Read the instructions and explain what is happening.
+- Observe the user's behavior.
+- Record the times.
+- Intervene as little as possible.
 ### 4.11 Instructions for the User
-- Perform the tasks as you would in a real situation.
-- Think aloud: say what you are looking for, what you expect and what confuses you.
-- Tell us whenever something is confusing or difficult.
-- There are no right or wrong answers. We are testing the system, not you.
-- You may stop at any moment.
-
+- Use the system as if you were using it in a real situation.
+- Say out loud what you are thinking while using it.
+- Tell us if something is difficult for you.
+- Do not rush: this is not a test that evaluates your performance.
 ### 4.12 Test Execution Results (Minimum Two Users)
-
-> **Fill in with the real data collected in the sessions.** Do not leave the example values.
-
-#### User 1
-- **Profile description:** _[age, program/semester, technical level, device]_
-
-| Task | Completed (Y/N) | Time | Errors | Observations |
-|---|---|---|---|---|
-| T1. Register and log in | | | | |
-| T2. Find a court and read its status | | | | |
-| T3. Reserve the court | | | | |
-| T4. Cancel the reservation | | | | |
-| T5. Join the waiting list | | | | |
-
-- **Metrics:** completion rate = _[ ]%_ · average time = _[ ]_ · total errors = _[ ]_
-- **Usability scores:** SUS = _[ ]/100_ · Likert average = _[ ]/5_
-- **Observations and issues encountered:** _[ ]_
-
-#### User 2
-- **Profile description:** _[age, program/semester, technical level, device]_
-
-| Task | Completed (Y/N) | Time | Errors | Observations |
-|---|---|---|---|---|
-| T1. Register and log in | | | | |
-| T2. Find a court and read its status | | | | |
-| T3. Reserve the court | | | | |
-| T4. Cancel the reservation | | | | |
-| T5. Join the waiting list | | | | |
-
-- **Metrics:** completion rate = _[ ]%_ · average time = _[ ]_ · total errors = _[ ]_
-- **Usability scores:** SUS = _[ ]/100_ · Likert average = _[ ]/5_
-- **Observations and issues encountered:** _[ ]_
+ 
 
 ### 4.13 Results Analysis
-
+ 
 | Task | User 1 | User 2 |
 |---|---|---|
-| T1 | _[✔ time, errors]_ | _[ ]_ |
+| T1 | | |
 | T2 | | |
 | T3 | | |
 | T4 | | |
-| T5 | | |
-| SUS | | |
-
+| Likert average | | |
+ 
 - **Common usability issues:** _[ ]_
 - **Differences in performance:** _[ ]_
-- **Strengths of the system:** _[e.g., clear color-coded court status, short booking flow]_
+- **Strengths of the system:** _[ ]_
 - **Critical pain points:** _[ ]_
-
 ### 4.14 Conclusions and Improvement Opportunities
-- **Does the system meet the usability expectations?** _[Compare the results with the output criteria in 4.4: completion ≥ 80%, SUS ≥ 68, Likert ≥ 4.]_
+- **Does the system meet the usability expectations?** _[Compare with the targets in 4.6: success rate 80–100%, total time of 3–4 minutes, 0–1 errors, Likert average above 4.]_
 - **Key improvements to implement:** _[ ]_
 - **Prioritized recommendations for future iterations:**
-  1. _[High — problems that blocked a task]_
-  2. _[Medium — problems that caused errors or hesitation]_
-  3. _[Low — cosmetic or nice-to-have changes]_
-
+  1. _[High]_
+  2. _[Medium]_
+  3. _[Low]_
 ---
 
 ## 5. Project Management
