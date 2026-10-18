@@ -6,61 +6,278 @@
 
 ---
 
-## 1. Architecture & Data
-
-### 1.1. Deployment Diagram
-
-https://drive.google.com/file/d/1pY3JLACGnJeucP8GODn_aZ-iX8y0TBtG/view?usp=sharing
-
-The Deployment Diagram shows how CampusReserve is distributed across nodes: the student's browser (Chrome / Firefox / Edge / Safari); a web server running **Nginx 1.25** that serves the **React 18 + Vite** static build and reverse-proxies `/api/*`; an application server running **Gunicorn 22** with **Django 5.0 + Django REST Framework 3.15** (JWT authentication with Simple JWT 5.3); a database server with **PostgreSQL 15**; a message broker with **Redis 7**; and a task worker server with **Celery 5.4** that handles the waiting-list expiration (HU8).
-
-**Changes made in this sprint:**
-- No change in the node topology. The MVP is currently run locally and the production environment remains documented as the target architecture.
-- Documented the local MVP configuration: the Vite dev server (port 5173) calls the Django API (port 8000), with the origin explicitly allowed through CORS (`django-cors-headers`).
-- The database is configured through a `DATABASE_URL` environment variable: PostgreSQL in the target environment, with an automatic SQLite fallback for local development.
-
-### 1.2. Component Diagram
-
-https://drive.google.com/file/d/10UQp3uI0P8KJeXAxAxnB6p0bo8I-NNyP/view?usp=sharing
-
-**General architectural overview:** CampusReserve is a three-tier web application. A React single-page application (presentation layer) consumes a REST API exposed by Django REST Framework (application layer), which persists data in PostgreSQL through the Django ORM (data layer). Business rules live in a **service layer** (`services.py` in each app), and the views are kept thin. Asynchronous work is delegated to Celery through Redis.
-
-| Module | Layer | Description |
-|---|---|---|
-| `AuthModule` | Frontend | Registration and login screens; stores the JWT and attaches it to every request. |
-| `CourtSearchModule` | Frontend | Lists courts, filters by sport, and shows availability status. |
-| `ReservationModule` | Frontend | Booking flow, "My reservations" and cancellation. |
-| `WaitingListModule` | Frontend | Join the waiting list, see queue position, confirm an offered spot. |
-| `accounts` | Backend | User registration, login (`/api/token/`) and JWT validation. |
-| `courts` | Backend | Court catalog and sport types. The shared basketball/volleyball court is a single record. |
-| `reservations` | Backend | Create/cancel reservations. Rejects overlapping bookings inside a transaction with row locking (`select_for_update`). |
-| `waitlist` | Backend | Queue management: waiting → notified → confirmed / expired, with automatic advance to the next student. |
-| `waitlist.tasks` (Celery) | Backend | `expire_waitlist_entry`, scheduled after the confirmation window (10 minutes, configurable). |
-
-**Changes made in this sprint:**
-- Frontend: the screens were connected to the real API through a single client module (`src/api.ts`), replacing the mock data of the prototype; added registration and "My reservations / My waiting list" views.
-- Backend: added the `accounts` registration endpoint and the `service layer` pattern in `reservations` and `waitlist`.
-- Added the Celery task `expire_waitlist_entry` as an explicit component.
-
-### 1.3. Data Model
-
-https://drive.google.com/file/d/1fm8dhhimFxnctNcLBoVDFtQR__uJWxAk/view?usp=sharing
-
-The relational model keeps the four entities defined in Deliverable 2: `USER`, `COURT`, `RESERVATION` and `WAITING_LIST_ENTRY`. A shared physical court is stored as **one** `COURT` row (`sport = basketball_volleyball`), so the overlap check on `RESERVATION` also enforces the shared-court rule (HU5). `WAITING_LIST_ENTRY.status` takes the values `waiting`, `notified`, `confirmed` and `expired`.
-
-**Changes made in this sprint:**
-- No structural changes to the tables or relationships. The model implemented in Django (migrations) was verified against the diagram from Deliverable 2.
-- _[If the team added or renamed any field during Sprint 3, list it here.]_
-
+## 1.1. Deployment Diagram
+ 
+```mermaid
+flowchart LR
+    classDef node fill:#dae8fc,stroke:#6c8ebf,color:#111
+    classDef exec fill:#d5e8d4,stroke:#82b366,color:#111
+    classDef new fill:#c8f7c5,stroke:#1a8a4a,stroke-width:3px,color:#111
+    classDef ext fill:#f8cecc,stroke:#b85450,stroke-width:3px,color:#111
+ 
+    subgraph CLIENT["«device» Student Device"]
+        BROWSER["«artifact»<br/>Web Browser<br/>(Chrome / Firefox / Edge / Safari)"]
+    end
+ 
+    subgraph WEB["«device» Web Server"]
+        NGINX["«artifact»<br/>Nginx 1.25<br/>(reverse proxy)"]
+        REACT["«artifact»<br/>React 18 build<br/>(Vite static bundle)"]
+    end
+ 
+    subgraph APP["«execution environment» Application Server"]
+        GUNICORN["«artifact»<br/>Gunicorn 22 (WSGI)"]
+        DJANGO["«artifact»<br/>Django 5.0 + DRF 3.15<br/>(JWT auth)<br/>+ apps: recommendations, weather"]
+    end
+ 
+    subgraph DB["«device» Database Server"]
+        PG[("«artifact»<br/>PostgreSQL 15<br/>campusreserve_db")]
+    end
+ 
+    subgraph BROKER["«device» Message Broker / Cache Server"]
+        REDIS["«artifact»<br/>Redis 7<br/>(task queue broker + cache)"]
+    end
+ 
+    subgraph WORKER["«execution environment» Task Worker Server"]
+        CELERY["«artifact»<br/>Celery 5.4 worker<br/>(waiting-list expiration)<br/>+ weather-check and<br/>recommendation tasks"]
+        BEAT["«artifact»<br/>Celery Beat<br/>(scheduler: weather check<br/>every 30 min, recommendations daily)"]
+    end
+ 
+    subgraph EXT1["«external system» AI Provider"]
+        LLM["«service»<br/>LLM API<br/>(text generation)"]
+    end
+ 
+    subgraph EXT2["«external system» Weather Provider"]
+        WEATHER["«service»<br/>Open-Meteo API<br/>(hourly forecast)"]
+    end
+ 
+    BROWSER <-->|"«HTTPS» 443"| NGINX
+    NGINX --- REACT
+    NGINX <-->|"«HTTP» /api/* :8000"| GUNICORN
+    GUNICORN --- DJANGO
+    DJANGO <-->|"«SQL / TCP 5432»"| PG
+    DJANGO <-->|"«Redis / TCP 6379»<br/>enqueue + cache"| REDIS
+    REDIS <-->|"«Redis»<br/>consume task"| CELERY
+    BEAT -->|"«Redis»<br/>schedule task"| REDIS
+    CELERY <-->|"«SQL / TCP 5432»"| PG
+    CELERY -->|"«HTTPS» 443<br/>aggregated usage data"| LLM
+    CELERY -->|"«HTTPS» 443<br/>forecast request"| WEATHER
+ 
+    class CLIENT,WEB,DB,BROKER node
+    class APP,WORKER exec
+    class BEAT,LLM,WEATHER new
+    class EXT1,EXT2 ext
+```
+ 
+**Changes**
+- **Two new external systems:** an AI provider (LLM API) and a weather provider (Open-Meteo), both reached over HTTPS from the Celery worker, never directly from the browser. This keeps the API keys on the server.
+- **Celery Beat** added to the Task Worker Server to schedule the periodic weather check and the daily recommendation generation.
+- **Celery worker** now also runs the weather-check and recommendation tasks (besides the waiting-list expiration).
+- **Redis** is now also used as a cache for recommendations and forecasts, to avoid repeated calls to the external APIs.
+- **Django** now hosts two new apps: `recommendations` and `weather`.
 ---
+ 
+## 1.2. Component Diagram
+ 
+```mermaid
+flowchart TB
+    classDef fe fill:#dae8fc,stroke:#6c8ebf,color:#111
+    classDef be fill:#d5e8d4,stroke:#82b366,color:#111
+    classDef db fill:#fff2cc,stroke:#d6b656,color:#111
+    classDef new fill:#c8f7c5,stroke:#1a8a4a,stroke-width:3px,color:#111
+    classDef ext fill:#f8cecc,stroke:#b85450,stroke-width:3px,color:#111
+ 
+    subgraph FE["Frontend (React SPA)"]
+        AUTHFE["AuthModule"]
+        COURTFE["CourtSearchModule"]
+        RESFE["ReservationModule<br/>(incl. My reservations)"]
+        WLFE["WaitingListModule"]
+        RECFE["RecommendationsModule<br/>(popular courts, free time slots)"]
+        WXFE["WeatherAlertModule<br/>(forecast badge + alert banner)"]
+    end
+ 
+    subgraph BE["Backend (Django apps exposed via DRF)"]
+        ACC["accounts"]
+        CRT["courts<br/>(+ location of each court)"]
+        RES["reservations"]
+        WL["waitlist"]
+        REC["recommendations<br/>(usage statistics + AI client)"]
+        WX["weather<br/>(forecast client + alert rules)"]
+        TASKS["Celery tasks<br/>(expire_waitlist_entry,<br/>check_weather_alerts,<br/>generate_recommendations)"]
+    end
+ 
+    ORM[("PostgreSQL<br/>(Django ORM)")]
+    CACHE[("Redis<br/>(cache + broker)")]
+    LLM["LLM API<br/>(external)"]
+    METEO["Open-Meteo API<br/>(external)"]
+ 
+    AUTHFE -->|REST| ACC
+    COURTFE -->|REST| CRT
+    RESFE -->|REST| RES
+    WLFE -->|REST| WL
+    RECFE -->|REST| REC
+    WXFE -->|REST| WX
+ 
+    RES -->|validate availability| CRT
+    WL -->|triggered on cancellation| RES
+    REC -->|read reservation history| RES
+    REC -->|read courts| CRT
+    WX -->|read upcoming reservations| RES
+    WX -->|court coordinates| CRT
+    TASKS --> WL
+    TASKS --> REC
+    TASKS --> WX
+ 
+    ACC -.->|JWT validation| CRT
+    ACC -.->|JWT validation| RES
+    ACC -.->|JWT validation| WL
+    ACC -.->|JWT validation| REC
+    ACC -.->|JWT validation| WX
+ 
+    REC -->|"HTTPS: aggregated usage → text"| LLM
+    WX -->|"HTTPS: hourly forecast"| METEO
+    REC -->|cache results| CACHE
+    WX -->|cache forecasts| CACHE
+    TASKS --- CACHE
+ 
+    ACC --> ORM
+    CRT --> ORM
+    RES --> ORM
+    WL --> ORM
+    REC --> ORM
+    WX --> ORM
+ 
+    class AUTHFE,COURTFE,RESFE,WLFE fe
+    class ACC,CRT,RES,WL be
+    class ORM,CACHE db
+    class RECFE,WXFE,REC,WX,TASKS,LLM,METEO new
+```
+ 
+**Changes**
+- **Frontend:** two new modules, `RecommendationsModule` (shows popular courts and low-demand time slots when searching) and `WeatherAlertModule` (forecast badge on each reservation and a warning banner).
+- **Backend:** two new Django apps.
+  - `recommendations` computes usage statistics from `reservations`/`courts` and asks the LLM API to phrase the recommendation.
+  - `weather` fetches the forecast for the court location and date/time of each upcoming reservation and applies the alert rules.
+- **`courts`** now stores the location (coordinates) of each court, needed to query the weather.
+- **Celery tasks:** two new scheduled tasks (`check_weather_alerts`, `generate_recommendations`) next to `expire_waitlist_entry`.
+- **Redis** is also used to cache AI results and forecasts.
+- Existing modules (`accounts`, `reservations`, `waitlist`) keep the same responsibilities; `accounts` still validates the JWT for all new endpoints.
+---
+ 
+## 1.3. Data Model (Relational)
+ 
+```mermaid
+erDiagram
+    USER ||--o{ RESERVATION : makes
+    USER ||--o{ WAITING_LIST_ENTRY : joins
+    COURT ||--o{ RESERVATION : "is booked in"
+    COURT ||--o{ WAITING_LIST_ENTRY : "has queue"
+    COURT ||--o{ RECOMMENDATION : "is subject of"
+    RESERVATION ||--o{ WEATHER_ALERT : "may generate"
+    USER ||--o{ WEATHER_ALERT : receives
+ 
+    USER {
+        int id PK
+        string email UK
+        string password_hash
+        string first_name
+        string last_name
+    }
+    COURT {
+        int id PK
+        string name
+        string sport "soccer | basketball_volleyball | volleyball"
+        decimal latitude "NEW"
+        decimal longitude "NEW"
+        boolean is_outdoor "NEW"
+    }
+    RESERVATION {
+        int id PK
+        int user_id FK
+        int court_id FK
+        datetime start_time
+        datetime end_time
+        string status
+        datetime created_at
+    }
+    WAITING_LIST_ENTRY {
+        int id PK
+        int user_id FK
+        int court_id FK
+        datetime start_time
+        datetime end_time
+        string status "waiting | notified | confirmed | expired"
+        datetime notified_at
+        datetime created_at
+    }
+    RECOMMENDATION {
+        int id PK "NEW"
+        int court_id FK "nullable"
+        string type "popular_court | low_demand_slot"
+        text content "AI-generated text"
+        json source_stats "aggregated numbers used"
+        datetime generated_at
+        datetime expires_at
+    }
+    WEATHER_ALERT {
+        int id PK "NEW"
+        int reservation_id FK
+        int user_id FK
+        string condition "rain | storm | heat | wind"
+        int precipitation_probability
+        decimal temperature_c
+        datetime forecast_time
+        string severity "info | warning"
+        boolean is_read
+        datetime created_at
+    }
+```
+ 
+**Changes**
+- **New table `RECOMMENDATION`:** stores the AI-generated recommendation together with the aggregated numbers it was based on (`source_stats`) and an expiration time, so it is only regenerated when it expires. It is general (not per user) and contains no personal data.
+- **New table `WEATHER_ALERT`:** one alert per risky forecast on a reservation, linked to the reservation and the student, with a read flag.
+- **`COURT`** gets three new columns: `latitude`, `longitude` and `is_outdoor` (alerts are only generated for outdoor courts).
+- No changes to `USER`, `RESERVATION` or `WAITING_LIST_ENTRY`.
 
 ## 2. Corporate Image
 
 **Project name / logotype:** CampusReserve — a wordmark where "Campus" is rendered in dark navy and "Reserve" in the accent blue, so the second half (the action of the product) stands out.
 
-_[Insert logo image here]_
+<img width="578" height="296" alt="Screenshot 2026-10-18 at 10 24 47 AM" src="https://github.com/user-attachments/assets/246274ee-7562-437e-992b-658da7bfe2c2" />
 
-**Slogan:** _[Write the team's slogan here, e.g. "Reserve your court. Play on time."]_
+**Iconography & Symbolism**
+The Arch Structure (Campus Connection):
+The sweeping arch on the left represents classic university architecture and campus gateways. It grounds the brand in an academic setting and gives a sense of structure, community, and belonging.
+
+The Letter 'R' (Action & Utility):
+Seamlessly integrated into the arch is a stylized letter "R" for Reserve. The overlapping geometric lines evoke the boundary lines of sports courts (tennis, basketball, soccer) while creating an upward, dynamic flow that feels active and athletic.
+
+Open Geometry (Ease & Accessibility):
+The clean, minimalist line art avoids a heavy or cluttered feel, signaling that booking a court on campus is smooth, fast, and frictionless.
+
+**Typography Strategy**
+Wordmark Division (Campus + Reserve):
+
+"Campus" is set in a bold, dark navy to emphasize stability, authority, and the university institution.
+
+"Reserve" is set in the vibrant light blue accent to immediately highlight the core action and value of the app—reserving a court.
+
+**Slogan:** Your time, your space, your campus.
+
+Core Meaning & Value Proposition
+**🕒 "Your time"** (Control & Efficiency)
+What it means: Students and university staff have busy, unpredictable schedules.
+
+The message: Instead of wasting time walking across campus only to find a court or classroom occupied, the app gives users total control over their time. It eliminates waiting lines, back-and-forth emails, and scheduling conflicts.
+
+**📍 "Your space"** (Flexibility & Ownership)
+What it means: Campus facilities exist for students, but access can often feel restricted or confusing.
+
+The message: Whether someone needs a basketball court for an hour of stress relief, a quiet classroom for a group project, or a study hall before exams, this phrase promises that the right space is always available and reserved specifically for them.
+
+**🏛️ "Your campus"** (Belonging & Empowerment)
+What it means: The university isn't just a collection of buildings; it's a community ecosystem.
+
+The message: It shifts the perspective from "using university facilities" to "owning your university experience." It makes the platform feel like a key tool that unlocks the full potential of campus life.
 
 **Color palette**
 
@@ -77,9 +294,6 @@ _[Insert logo image here]_
 | Occupied / error | Red | `#C0392B` (tint `#FDEDEC`) |
 | Reserved / warning | Orange | `#D4720A` (tint `#FEF0DC`) |
 
-**Typography:** Inter (400–800), from Google Fonts.
-
-The status colors are used consistently across the product: green for **Available**, orange for **Reserved** and red for **Occupied**, which supports HU3 (view court status clearly).
 
 **Screenshots of the main interfaces**
 
@@ -263,9 +477,13 @@ Backlog link: https://github.com/users/Juanp-la/projects/2
 | HU8 | As a student on a waiting list, I want the spot to pass to the next person if I don't respond. | When the window expires, the offer moves to the next student. | Should | Sprint 2 | Done | Daniel Muñetón |
 | HU9 | As a student, I want to register and log in, so that my reservations are tied to my account. | Registration validates the data; login returns a session; protected screens require login. | Must | Sprint 3 | Done | Daniel Muñetón / Juan Diego Albanez |
 | HU10 | As a student, I want to see all my reservations and waiting-list entries in one place, so that I can manage them easily. | "My reservations" lists active reservations with cancel action, and the waiting-list entries with their status. | Should | Sprint 3 | Done | Juan Diego Albanez |
+| HU12 | As a student, I want to see the most used courts recommended. | AI-generated text based on the last 30 days of reservations; hidden if the AI service fails. | Should | Sprint 4 | To do | Daniel Muñetón / Juan Diego Albanez |
+| HU13 | As a student, I want to be recommended the least busy time slots. | Least used available slots per sport; selecting one pre-fills the booking. | Should | Sprint 4 | To do | Daniel Muñetón / Juan Diego Albanez |
+| HU14 | As a student, I want to see the weather forecast for my reservation. | Condition, temperature and chance of rain for the reservation time; works without data if the service fails. | Should | Sprint 4 | To do | Daniel Muñetón / Juan Diego Albanez |
+| HU15 | As a student, I want to be alerted if bad weather is expected for my reservation. | Check every 30 min for the next 48 h; one alert per reservation and condition; option to cancel. | Should | Sprint 4 | To do | Daniel Muñetón / Juan Diego Albanez |
 | NFR-1 | As the team, we want the corporate image (logo, palette, typography) applied to the interface. | Colors and logo are consistent in all screens. | Should | Sprint 3 | Done | Tomás Vera |
 | NFR-2 | As the team, we want to validate usability with at least two real users. | The test of section 4 is designed and executed with ≥ 2 users. | Must | Sprint 3 | _[In progress / Done]_ | Tomás Vera / Samuel Ramírez |
-| HU11 | As a student, I want to leave a waiting list, so that I am not notified about a court I no longer need. | The entry is removed and the queue positions are updated. | Could | Next sprint | To do | — |
+| HU11 | As a student, I want to leave a waiting list, so that I am not notified about a court I no longer need. | The entry is removed and the queue positions are updated. | Could | Next sprint | To do | Daniel Muñetón / Juan Diego Albanez |
 
 **Sprint 3 tasks by member**
 
@@ -326,16 +544,24 @@ Three follow-up meetings were held with the project-management team during this 
 
 ## 6. Sprint Review
 
-**1. Pitch (one team member):** _[Name]_ presents the problem (students lose time looking for a sports court and have no fair way to get one that is fully booked) and the solution (CampusReserve).
+The Sprint Review was held with the project management team on 14/10/2026.
 
-**2. Demo of functionality (most representative of the problem):**
+**1. Pitch:** Samuel Rendon presented the problem (students lose time looking for a sports court and have no fair way to get one that is fully booked) and the solution, CampusReserve.
 
-| Order | Presenter | Functionality | What is shown |
-|---|---|---|---|
-| 1 | _[Name]_ | HU9 — Registration and login | Create an account and log in. |
-| 2 | _[Name]_ | HU1, HU3 — Search and court status | Filter by sport and see Available / Reserved / Occupied. |
-| 3 | _[Name]_ | HU2, HU5 — Reserve a court | Reserve basketball; try volleyball at the same time on the shared court and see it rejected. |
-| 4 | _[Name]_ | HU6, HU4, HU7 — Waiting list | A second student joins the waiting list, the first one cancels, and the second one is notified and confirms. |
-| 5 | _[Name]_ | HU10 — My reservations | Manage reservations and waiting-list entries in one place. |
+**2. Demo of functionality:** the team presented the requirements developed in this sprint, the ones with the greatest value for the final product:
 
-_Review made during class time._
+| Functionality | What was shown |
+|---|---|
+| HU9 — Registration and login | Creating an account and logging in. |
+| HU1, HU3 — Search and court status | Filtering by sport and seeing Available / Reserved / Occupied. |
+| HU2, HU5 — Reserve a court | Reserving basketball and seeing volleyball rejected at the same time on the shared court. |
+| HU6, HU4, HU7 — Waiting list | A second student joins the waiting list, the first one cancels, and the second one is notified and confirms. |
+| HU10 — My reservations | Managing reservations and waiting-list entries in one place. |
+
+The team also presented the new user stories defined after the professor's recommendation, and how they will be developed in the next sprint:
+- **HU12 and HU13:** AI-based recommendations of popular courts and low-demand time slots.
+- **HU14 and HU15:** weather forecast on reservations and automatic bad-weather alerts, using an external weather API.
+
+**Feedback received from the project management team:**
+- The new user stories (HU12–HU15) were considered correct, and the team was told that the way they will be developed was clear.
+- No suggestions or changes were requested; everything was clear.
