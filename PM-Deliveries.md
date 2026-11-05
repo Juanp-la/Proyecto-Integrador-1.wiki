@@ -32,3 +32,4 @@ Las actas permiten conservar los principales temas tratados, acuerdos, compromis
 | **14 de octubre de 2026** | Weekly | [Ver acta](https://eafit-my.sharepoint.com/:w:/g/personal/sacardenal_eafit_edu_co/IQCxuIMYC8yJTbpHw9hLeIsRATrXZa0qePWgzQjMExczWIs?e=IEvsfd) |
 | **21 de octubre de 2026** | Weekly | [Ver acta](https://eafit-my.sharepoint.com/:w:/g/personal/sacardenal_eafit_edu_co/cQqfOGD0ZGheQZ9dFr_THyUAEgUCcl06naORjaEVXd3EG_ihYg) |
 | **28 de octubre de 2026** | Weekly | [Ver acta](https://eafit-my.sharepoint.com/:w:/g/personal/sacardenal_eafit_edu_co/cQr3lpNXV7YITZv8J_X3cK5KEgUCAC78053uRhmz6EaijI_BdQ) |
+| **5 de noviembre de 2026** | Weekly | [Ver acta](https://eafit-my.sharepoint.com/:w:/g/personal/sacardenal_eafit_edu_co/cQpmPee4n_IyQbmXg-gMbPM3EgUCCdjpWoJqPa48pW5yPjYxrQ) |
